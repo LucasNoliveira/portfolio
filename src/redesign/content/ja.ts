@@ -3,7 +3,7 @@ import type { Dictionary } from './types';
 export const ja: Dictionary = {
   meta: { title: 'Lucas Oliveira — ソフトウェアエンジニア', description: 'サンパウロ在住のソフトウェアエンジニア。Python、Django、FastAPI、React、AWSでAIプロダクトを開発しています。' },
   ui: { skip: '本文へスキップ', theme: 'カラーテーマを切り替える', language: '言語', top: 'トップへ戻る', current: '現在', problem: '課題', approach: '対応', result: '成果', source: 'ソースコードを見る', previous: '前へ', next: '次へ' },
-  nav: { work: '職歴', cases: '事例', services: 'サービス', skills: 'スタック', about: '自己紹介', contact: '連絡先', blog: 'ブログ' },
+  nav: { work: '職歴', cases: '事例', projects: 'プロジェクト', services: 'サービス', skills: 'スタック', about: '自己紹介', contact: '連絡先', blog: 'ブログ' },
   hero: {
     role: 'AIプロダクトを開発するソフトウェアエンジニア。',
     lead: 'アイデアを、人が実際に使うプロダクトに変え、既存のプロダクトをより良くするソフトウェアエンジニアです。スタートアップでも、大手コンサルティング会社でも、一人のチームでも、プロダクトを届けてきました。現在は、初期段階のスタートアップでAIプロダクトを開発しています。',
@@ -144,6 +144,35 @@ export const ja: Dictionary = {
         problem: 'クリニックのスタッフは、価格の提示、割引、領収書の印刷を一か所で行う必要があり、営業はCRMのリードを必要としていました。',
         approach: '一括インポート用の管理画面付き価格システム（Django、React、PostgreSQL、Nginx）と、RD Stationからコミュニケーションシステムへつなぐ別系統のNode.js連携を構築しました。',
         stack: ['django', 'react', 'postgresql', 'nginx'],
+      },
+    ],
+  },
+  projects: {
+    title: 'プロジェクト',
+    intro: '学ぶため、そして使うために、個人で作っているものです。',
+    items: [
+      {
+        name: 'praxis',
+        status: '開発中',
+        tagline: 'AIが学習ロードマップを作り、演習を出題して採点し、復習の予定まで組んでくれる学習プラットフォーム。',
+        description: '学びたいことを伝えると、praxisがそれを「実践して身につける」概念のロードマップに変えます。各概念は、間隔を少しずつ広げながら間隔反復で戻ってきます。まずは自分の勉強のために作り始めました。',
+        note: 'Claudeアーティファクトとして動作し、利用者自身のClaudeプランで実行されるため、公開デモはありません。スクリーンショットとソースコードで仕組みをご覧いただけます。画面は英語とポルトガル語に対応しています。',
+        highlights: [
+        '目標や取り込んだ書籍からロードマップを作成し、項目間の前提関係も扱う',
+        'テキスト、コード（17言語、SQLはブラウザ内で実行）、手描きの図で回答でき、AIがフィードバック付きで採点する',
+        'SM-2方式の間隔反復をAIではなくコードで計算するため、復習の予定が予測できる',
+        'プラットフォーム自身のツールで動くアシスタントが、進捗を変える前に確認を求める',
+        '複数の科目を横断して弱点を狙うプロジェクトと、AIがローカルフォルダに実際のプロジェクトを書き出して採点するラボ',
+        ],
+        stack: ['Vanilla JavaScript', 'LLM tool use', 'MCP', 'sql.js', 'Mermaid', 'CodeMirror'],
+        repo: 'https://github.com/LucasNoliveira/ai-learning-anki',
+        galleryLabel: 'praxisのスクリーンショット',
+        images: [
+        { src: '/img/projects/praxis/today.webp', label: '今日', alt: 'praxisのホーム画面：今日のセッション、アシスタント、復習キュー、科目ごとの進捗' },
+        { src: '/img/projects/praxis/roadmap.webp', label: 'ロードマップ', alt: 'praxisの科目ロードマップ：モジュールごとの項目と、それぞれの次回復習日' },
+        { src: '/img/projects/praxis/exercise.webp', label: '演習', alt: '集中モードの演習：コードでの回答と、横に並ぶ演習用AIチャット' },
+        { src: '/img/projects/praxis/projects.webp', label: 'プロジェクト', alt: '複数科目を横断するプロジェクト：マイルストーン、強化される点、AIレビュー欄' },
+        ],
       },
     ],
   },

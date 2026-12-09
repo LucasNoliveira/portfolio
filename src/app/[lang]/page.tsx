@@ -9,6 +9,7 @@ import { Footer } from '@/redesign/components/Footer';
 import { Header } from '@/redesign/components/Header';
 import { getContributions, getGithubStats } from '@/redesign/github';
 import { Hero } from '@/redesign/components/Hero';
+import { Projects } from '@/redesign/components/Projects';
 import { Recommendations } from '@/redesign/components/Recommendations';
 import { Writing } from '@/redesign/components/Writing';
 import { getPostsFor } from '@/redesign/blog';
@@ -41,6 +42,7 @@ export default async function NewSitePage({ params }: { params: Promise<{ lang: 
         <Hero t={t} locale={lang} />
         <Work t={t} />
         <Cases t={t} />
+        <Projects t={t} />
         <Recommendations t={t} />
         <Services t={t} />
         <Skills t={t} />

@@ -45,6 +45,28 @@ export interface CaseStudy {
   stack: TechId[];
 }
 
+export interface ProjectImage {
+  src: string;
+  /** Short tab label. */
+  label: string;
+  alt: string;
+}
+
+export interface Project {
+  name: string;
+  status: string;
+  tagline: string;
+  description: string;
+  /** Anything a visitor should know before looking for a live demo. */
+  note: string;
+  highlights: string[];
+  stack: string[];
+  repo: string;
+  /** Accessible name of the screenshot tabs. */
+  galleryLabel: string;
+  images: ProjectImage[];
+}
+
 /** `score` is 1 (basic) to 5 (native). */
 export type FlagCode = 'br' | 'us' | 'jp' | 'es';
 
@@ -67,7 +89,7 @@ export interface Recommendation {
 export interface Dictionary {
   meta: { title: string; description: string };
   ui: { skip: string; theme: string; language: string; top: string; current: string; problem: string; approach: string; result: string; source: string; previous: string; next: string };
-  nav: { work: string; cases: string; services: string; skills: string; about: string; contact: string; blog: string };
+  nav: { work: string; cases: string; projects: string; services: string; skills: string; about: string; contact: string; blog: string };
   hero: {
     role: string; lead: string; location: string; place: string;
     email: string; resume: string;
@@ -76,6 +98,7 @@ export interface Dictionary {
   };
   work: { title: string; intro: string; jobs: Job[] };
   cases: { title: string; intro: string; items: CaseStudy[] };
+  projects: { title: string; intro: string; items: Project[] };
   blog: {
     title: string; intro: string; empty: string;
     /** Contains {n}. */

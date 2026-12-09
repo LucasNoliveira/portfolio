@@ -3,7 +3,7 @@ import type { Dictionary } from './types';
 export const es: Dictionary = {
   meta: { title: 'Lucas Oliveira — Ingeniero de software', description: 'Ingeniero de software en São Paulo que crea productos con IA usando Python, Django, FastAPI, React y AWS.' },
   ui: { skip: 'Ir al contenido', theme: 'Cambiar el tema de color', language: 'Idioma', top: 'Volver arriba', current: 'Actual', problem: 'Problema', approach: 'Qué hice', result: 'Resultado', source: 'Ver código fuente', previous: 'Anterior', next: 'Siguiente' },
-  nav: { work: 'Experiencia', cases: 'Casos de estudio', services: 'Servicios', skills: 'Stack', about: 'Sobre mí', contact: 'Contacto', blog: 'Blog' },
+  nav: { work: 'Experiencia', cases: 'Casos de estudio', projects: 'Proyectos', services: 'Servicios', skills: 'Stack', about: 'Sobre mí', contact: 'Contacto', blog: 'Blog' },
   hero: {
     role: 'Ingeniero de software que crea productos con IA.',
     lead: 'Ingeniero de software que convierte ideas en productos que la gente realmente usa y mejora los que ya existen. He entregado en startups, en grandes consultoras y en equipos de una sola persona. Hoy construyo productos de IA en una startup en etapa inicial.',
@@ -144,6 +144,35 @@ export const es: Dictionary = {
         problem: 'El personal de las clínicas necesitaba un solo lugar para mostrar precios, aplicar descuentos e imprimir recibos, y el área comercial necesitaba los leads del CRM.',
         approach: 'Creé el sistema de precios con un área de administración para importaciones masivas (Django, React, PostgreSQL, Nginx) y, por separado, un puente en Node.js desde RD Station hacia el sistema de comunicación.',
         stack: ['django', 'react', 'postgresql', 'nginx'],
+      },
+    ],
+  },
+  projects: {
+    title: 'Proyectos',
+    intro: 'Cosas que construyo por mi cuenta, para aprender y para usar.',
+    items: [
+      {
+        name: 'praxis',
+        status: 'En desarrollo activo',
+        tagline: 'Una plataforma de estudio donde una IA arma tu hoja de ruta, escribe los ejercicios, los corrige y programa tus repasos.',
+        description: 'Describes qué quieres aprender y praxis lo convierte en una hoja de ruta de conceptos que dominas practicando. Cada concepto vuelve luego por repetición espaciada, con intervalos cada vez mayores. Empecé a construirlo para mis propios estudios.',
+        note: 'Funciona como un artefacto de Claude, con el plan Claude de quien lo usa, así que no hay demo pública. Las capturas y el código muestran cómo funciona. La interfaz está en inglés y en portugués.',
+        highlights: [
+        'Hojas de ruta a partir de un objetivo o de un libro importado, con prerrequisitos entre los elementos',
+        'Ejercicios en texto, código (17 lenguajes, con SQL ejecutándose en el navegador) y diagramas dibujados a mano, corregidos por la IA con comentarios',
+        'Repetición espaciada al estilo SM-2, calculada en código y no por la IA, para que los repasos sean predecibles',
+        'Un asistente que actúa con las herramientas de la propia plataforma y pide confirmación antes de cambiar tu progreso',
+        'Proyectos que combinan varias materias y apuntan a tus puntos débiles, y laboratorios donde la IA escribe un proyecto real en una carpeta local y lo corrige',
+        ],
+        stack: ['Vanilla JavaScript', 'LLM tool use', 'MCP', 'sql.js', 'Mermaid', 'CodeMirror'],
+        repo: 'https://github.com/LucasNoliveira/ai-learning-anki',
+        galleryLabel: 'Capturas de pantalla de praxis',
+        images: [
+        { src: '/img/projects/praxis/today.webp', label: 'Hoy', alt: 'Pantalla de inicio de praxis: sesión de hoy, caja del asistente, cola de repasos y progreso por materia' },
+        { src: '/img/projects/praxis/roadmap.webp', label: 'Hoja de ruta', alt: 'Hoja de ruta de una materia en praxis, con elementos agrupados por módulo y la fecha del próximo repaso de cada uno' },
+        { src: '/img/projects/praxis/exercise.webp', label: 'Ejercicio', alt: 'Un ejercicio en modo concentración, con una respuesta en código y el chat de la IA del ejercicio al lado' },
+        { src: '/img/projects/praxis/projects.webp', label: 'Proyectos', alt: 'Un proyecto que combina materias, con etapas, lo que refuerza y la caja de revisión por la IA' },
+        ],
       },
     ],
   },

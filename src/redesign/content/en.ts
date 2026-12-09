@@ -3,7 +3,7 @@ import type { Dictionary } from './types';
 export const en: Dictionary = {
   meta: { title: 'Lucas Oliveira — Software engineer', description: 'Software engineer in São Paulo building AI-powered products with Python, Django, FastAPI, React and AWS.' },
   ui: { skip: 'Skip to content', theme: 'Toggle color theme', language: 'Language', top: 'Back to top', current: 'Current', problem: 'Problem', approach: 'What I did', result: 'Result', source: 'View source', previous: 'Previous', next: 'Next' },
-  nav: { work: 'Work', cases: 'Case studies', services: 'Services', skills: 'Stack', about: 'About', contact: 'Contact', blog: 'Blog' },
+  nav: { work: 'Work', cases: 'Case studies', projects: 'Projects', services: 'Services', skills: 'Stack', about: 'About', contact: 'Contact', blog: 'Blog' },
   hero: {
     role: 'Software engineer building AI-powered products.',
     lead: 'Software engineer who turns ideas into products people actually use, and makes existing ones better. I’ve shipped in startups, in large consultancies and in teams of one. Currently building AI products at an early-stage startup.',
@@ -144,6 +144,35 @@ export const en: Dictionary = {
         problem: 'Clinic staff needed one place to show prices, apply discounts and print receipts, and sales needed the CRM’s leads.',
         approach: 'Built the pricing system with an admin area for bulk imports (Django, React, PostgreSQL, Nginx) and, separately, a Node.js bridge from RD Station to the communication platform.',
         stack: ['django', 'react', 'postgresql', 'nginx'],
+      },
+    ],
+  },
+  projects: {
+    title: 'Projects',
+    intro: 'Things I build on my own, to learn and to use.',
+    items: [
+      {
+        name: 'praxis',
+        status: 'In active development',
+        tagline: 'A study platform where an AI builds your roadmap, writes your exercises, grades them and schedules your reviews.',
+        description: 'You describe what you want to learn, and praxis turns it into a roadmap of concepts that you master by doing. Each concept then comes back through spaced repetition at growing intervals. I started building it for my own studying.',
+        note: 'It runs as a Claude artifact on the user\'s own Claude plan, so there is no public demo. The screenshots and the source show how it works. The interface comes in English and Portuguese.',
+        highlights: [
+        'Roadmaps from a goal or an imported book, with prerequisites between items',
+        'Exercises in text, code (17 languages, with SQL running in the browser) and hand-drawn diagrams, graded by the AI with feedback',
+        'SM-2-style spaced repetition calculated in code, not by the AI, so reviews are predictable',
+        'An assistant that acts through the platform\'s own tools and asks for confirmation before changing your progress',
+        'Cross-subject projects that target your weak spots, and labs where the AI writes a real project to a local folder and grades it',
+        ],
+        stack: ['Vanilla JavaScript', 'LLM tool use', 'MCP', 'sql.js', 'Mermaid', 'CodeMirror'],
+        repo: 'https://github.com/LucasNoliveira/ai-learning-anki',
+        galleryLabel: 'praxis screenshots',
+        images: [
+        { src: '/img/projects/praxis/today.webp', label: 'Today', alt: 'praxis home screen: today\'s session, the assistant box, the review queue and progress by subject' },
+        { src: '/img/projects/praxis/roadmap.webp', label: 'Roadmap', alt: 'A subject roadmap in praxis, with items grouped by module and each one\'s next review date' },
+        { src: '/img/projects/praxis/exercise.webp', label: 'Exercise', alt: 'An exercise in focus mode, with a code answer and the exercise AI chat beside it' },
+        { src: '/img/projects/praxis/projects.webp', label: 'Projects', alt: 'A cross-subject project with milestones, what it strengthens and an AI review box' },
+        ],
       },
     ],
   },

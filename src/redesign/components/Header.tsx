@@ -3,7 +3,7 @@ import type { Dictionary } from '../content/types';
 import { LanguageMenu } from './LanguageMenu';
 import { ThemeToggle } from './ThemeToggle';
 
-const SECTIONS = ['work', 'cases', 'services', 'skills', 'about', 'contact'] as const;
+const SECTIONS = ['work', 'cases', 'projects', 'services', 'skills', 'about', 'contact'] as const;
 
 interface HeaderProps {
   t: Dictionary;

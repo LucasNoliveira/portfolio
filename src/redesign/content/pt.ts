@@ -3,7 +3,7 @@ import type { Dictionary } from './types';
 export const pt: Dictionary = {
   meta: { title: 'Lucas Oliveira — Engenheiro de software', description: 'Engenheiro de software em São Paulo criando produtos com IA em Python, Django, FastAPI, React e AWS.' },
   ui: { skip: 'Ir para o conteúdo', theme: 'Alternar tema de cores', language: 'Idioma', top: 'Voltar ao topo', current: 'Atual', problem: 'Problema', approach: 'O que fiz', result: 'Resultado', source: 'Ver código-fonte', previous: 'Anterior', next: 'Próximo' },
-  nav: { work: 'Trabalho', cases: 'Cases', services: 'Serviços', skills: 'Stack', about: 'Sobre', contact: 'Contato', blog: 'Blog' },
+  nav: { work: 'Trabalho', cases: 'Cases', projects: 'Projetos', services: 'Serviços', skills: 'Stack', about: 'Sobre', contact: 'Contato', blog: 'Blog' },
   hero: {
     role: 'Engenheiro de software criando produtos com IA.',
     lead: 'Engenheiro de software que transforma ideias em produtos que as pessoas realmente usam e melhora os que já existem. Já entreguei em startups, em grandes consultorias e em times de uma pessoa só. Hoje construo produtos de IA em uma startup em fase inicial.',
@@ -144,6 +144,35 @@ export const pt: Dictionary = {
         problem: 'As atendentes das clínicas precisavam de um só lugar para mostrar preços, aplicar descontos e imprimir recibos, e o comercial precisava dos leads do CRM.',
         approach: 'Criei o sistema de preços com área administrativa para importações em massa (Django, React, PostgreSQL, Nginx) e, à parte, uma ponte em Node.js do RD Station para o sistema de comunicação.',
         stack: ['django', 'react', 'postgresql', 'nginx'],
+      },
+    ],
+  },
+  projects: {
+    title: 'Projetos',
+    intro: 'Coisas que construo por conta própria, para aprender e para usar.',
+    items: [
+      {
+        name: 'praxis',
+        status: 'Em desenvolvimento ativo',
+        tagline: 'Uma plataforma de estudo em que a IA monta seu roadmap, escreve os exercícios, corrige e agenda as revisões.',
+        description: 'Você descreve o que quer aprender e o praxis transforma isso em um roadmap de conceitos que você domina praticando. Cada conceito volta depois por repetição espaçada, em intervalos crescentes. Comecei a construí-lo para os meus próprios estudos.',
+        note: 'Roda como um artefato do Claude, no plano Claude de quem usa, então não há demo pública. As capturas de tela e o código mostram como funciona. A interface está em português e em inglês.',
+        highlights: [
+        'Roadmaps a partir de um objetivo ou de um livro importado, com pré-requisitos entre os itens',
+        'Exercícios em texto, código (17 linguagens, com SQL rodando no navegador) e diagramas desenhados à mão, corrigidos pela IA com feedback',
+        'Repetição espaçada no estilo SM-2, calculada em código e não pela IA, para que as revisões sejam previsíveis',
+        'Um assistente que age pelas ferramentas da própria plataforma e pede confirmação antes de alterar seu progresso',
+        'Projetos que cruzam vários assuntos e miram seus pontos fracos, e laboratórios em que a IA escreve um projeto real numa pasta local e o corrige',
+        ],
+        stack: ['Vanilla JavaScript', 'LLM tool use', 'MCP', 'sql.js', 'Mermaid', 'CodeMirror'],
+        repo: 'https://github.com/LucasNoliveira/ai-learning-anki',
+        galleryLabel: 'Capturas de tela do praxis',
+        images: [
+        { src: '/img/projects/praxis/today.webp', label: 'Hoje', alt: 'Tela inicial do praxis: sessão de hoje, caixa do assistente, fila de revisões e progresso por assunto' },
+        { src: '/img/projects/praxis/roadmap.webp', label: 'Roadmap', alt: 'Roadmap de um assunto no praxis, com itens agrupados por módulo e a data da próxima revisão de cada um' },
+        { src: '/img/projects/praxis/exercise.webp', label: 'Exercício', alt: 'Um exercício em modo foco, com resposta em código e o chat da IA do exercício ao lado' },
+        { src: '/img/projects/praxis/projects.webp', label: 'Projetos', alt: 'Um projeto que cruza assuntos, com etapas, o que ele fortalece e a caixa de revisão pela IA' },
+        ],
       },
     ],
   },
