@@ -16,23 +16,21 @@ export function Projects({ t }: { t: Dictionary }) {
               <p className="mt-2 max-w-[62ch] text-lg leading-snug">{project.tagline}</p>
             </header>
 
-            <div className="mt-6">
+            <div className="mt-6 grid grid-cols-1 items-start gap-8 md:grid-cols-[1.1fr_1fr] md:gap-10">
               <ProjectGallery label={project.galleryLabel} images={project.images} />
-            </div>
-
-            <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-12">
               <div>
                 <p className="max-w-[62ch]">{project.description}</p>
                 <p className="mt-4 max-w-[62ch] text-[.95rem] text-muted">{project.note}</p>
               </div>
-              <ul className="grid gap-3">
-                {project.highlights.map((item) => (
-                  <li key={item} className="relative pl-5 text-[.95rem] before:absolute before:left-0 before:top-[.7em] before:h-px before:w-3 before:bg-accent">
-                    {item}
-                  </li>
-                ))}
-              </ul>
             </div>
+
+            <ul className="mt-8 grid gap-x-12 gap-y-3 md:grid-cols-2">
+              {project.highlights.map((item) => (
+                <li key={item} className="relative pl-5 text-[.95rem] before:absolute before:left-0 before:top-[.7em] before:h-px before:w-3 before:bg-accent">
+                  {item}
+                </li>
+              ))}
+            </ul>
 
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
               <ul className="flex flex-wrap gap-2">
