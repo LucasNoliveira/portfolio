@@ -150,6 +150,8 @@ export const ja: Dictionary = {
   projects: {
     title: 'プロジェクト',
     intro: '学ぶため、そして使うために、個人で作っているものです。',
+    expand: 'スクリーンショットを拡大',
+    close: '閉じる',
     items: [
       {
         name: 'praxis',

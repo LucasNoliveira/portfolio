@@ -150,6 +150,8 @@ export const pt: Dictionary = {
   projects: {
     title: 'Projetos',
     intro: 'Coisas que construo por conta própria, para aprender e para usar.',
+    expand: 'Ampliar captura de tela',
+    close: 'Fechar',
     items: [
       {
         name: 'praxis',

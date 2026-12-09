@@ -17,7 +17,7 @@ export function Projects({ t }: { t: Dictionary }) {
             </header>
 
             <div className="mt-6 grid grid-cols-1 items-start gap-8 md:grid-cols-[1.1fr_1fr] md:gap-10">
-              <ProjectGallery label={project.galleryLabel} images={project.images} />
+              <ProjectGallery label={project.galleryLabel} images={project.images} expandLabel={t.projects.expand} closeLabel={t.projects.close} />
               <div>
                 <p className="max-w-[62ch]">{project.description}</p>
                 <p className="mt-4 max-w-[62ch] text-[.95rem] text-muted">{project.note}</p>

@@ -6,13 +6,16 @@ import type { ProjectImage } from '../content/types';
 interface Props {
   label: string;
   images: ProjectImage[];
+  expandLabel: string;
+  closeLabel: string;
 }
 
 /** Screenshot viewer: a row of tabs above one large image. Arrow keys move between tabs. */
-export function ProjectGallery({ label, images }: Props) {
+export function ProjectGallery({ label, images, expandLabel, closeLabel }: Props) {
   const [active, setActive] = useState(0);
   const base = useId();
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const dialog = useRef<HTMLDialogElement>(null);
 
   const go = (index: number) => {
     const next = (index + images.length) % images.length;
@@ -59,18 +62,41 @@ export function ProjectGallery({ label, images }: Props) {
           hidden={i !== active}
           className="overflow-hidden rounded-xl border border-rule bg-paper-2"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={image.src}
-            alt={image.alt}
-            width={1600}
-            height={900}
-            loading={i === 0 ? 'eager' : 'lazy'}
-            decoding="async"
-            className="block h-auto w-full"
-          />
+          <button
+            type="button"
+            onClick={() => dialog.current?.showModal()}
+            aria-label={`${expandLabel}: ${image.label}`}
+            className="block w-full cursor-zoom-in"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={image.src}
+              alt={image.alt}
+              width={1600}
+              height={900}
+              loading={i === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              className="block h-auto w-full"
+            />
+          </button>
         </div>
       ))}
+      <dialog
+        ref={dialog}
+        aria-label={images[active].alt}
+        onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }}
+        className="m-auto max-h-[94vh] max-w-[96vw] overflow-visible bg-transparent p-0 backdrop:bg-black/80"
+      >
+        <button
+          type="button"
+          onClick={() => dialog.current?.close()}
+          className="absolute -top-11 right-0 cursor-pointer rounded-full bg-paper px-4 py-1.5 text-sm text-ink"
+        >
+          {closeLabel}
+        </button>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={images[active].src} alt={images[active].alt} className="block max-h-[90vh] max-w-[96vw] rounded-lg object-contain" />
+      </dialog>
     </div>
   );
 }

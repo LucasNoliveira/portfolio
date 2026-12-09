@@ -98,7 +98,7 @@ export interface Dictionary {
   };
   work: { title: string; intro: string; jobs: Job[] };
   cases: { title: string; intro: string; items: CaseStudy[] };
-  projects: { title: string; intro: string; items: Project[] };
+  projects: { title: string; intro: string; expand: string; close: string; items: Project[] };
   blog: {
     title: string; intro: string; empty: string;
     /** Contains {n}. */
